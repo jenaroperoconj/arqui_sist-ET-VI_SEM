@@ -2,19 +2,33 @@
 
 ## Escenario Locust de la EP3
 
-Dos ejecuciones seguidas separan el calentamiento de las muestras evaluadas. Cada usuario virtual solicita un ranking por segundo y alterna entre portada y ficha de `p001`. Con sesiones de demostración se distribuyen los perfiles en ciclos de cuatro: `u001`, `u002`, `u001` y `new-user`. La carga efectiva depende del tiempo de respuesta. Evaluar el throughput observado y las filas `ranking/home` y `ranking/product` del CSV. Las filas `preparacion/sesion` corresponden al inicio de sesión y quedan fuera de la medición de rankings.
-
-En una terminal PowerShell desde la raíz, iniciar el modelo entrenado y la API según el README del proyecto. Para la instancia local de prueba, establecer `$env:SHOPFAST_RATE_LIMIT='2400'` y `$env:SHOPFAST_DEMO_ENABLED='1'` antes de iniciar la API. La cuota de prueba evita que los pocos perfiles compartidos agoten su límite por minuto. El comportamiento HTTP 429 se comprueba por separado en las pruebas funcionales.
-
-En una segunda terminal:
+Desde la raíz del repositorio, con Docker Desktop en funcionamiento y los puertos 8000 y 8080 disponibles, preparar el entorno en PowerShell. La cuota de prueba permite compartir los perfiles entre usuarios virtuales durante la medición.
 
 ```powershell
 python -m pip install locust==2.31.8
-python -m locust -f performance/locustfile.py --headless --host http://127.0.0.1:8000 -u 5 -r 5 -t 60s --only-summary
-python -m locust -f performance/locustfile.py --headless --host http://127.0.0.1:8000 -u 20 -r 20 -t 10m --csv evidence/locust --csv-full-history --only-summary
+python deploy/init_env.py
+$env:SHOPFAST_DEMO_ENABLED='1'
+$env:SHOPFAST_RATE_LIMIT='2400'
+docker compose up --build -d --wait
 ```
 
-Con la demo deshabilitada, pasar un JWT válido mediante `SHOPFAST_LOAD_TOKEN` e indicar su usuario en `SHOPFAST_LOAD_USER`. El escenario acepta un destino loopback. El umbral del caso es p95 inferior a 500 ms y menos de 1 % de errores a 20 solicitudes/s durante diez minutos.
+Ejecutar el calentamiento, la medición y el registro de CPU y memoria con un solo comando.
+
+```powershell
+python performance/locust_local.py --compose --output-dir evidence/locust-compose
+```
+
+El comando comprueba la API y el modelo locales, calienta durante 60 segundos con cinco usuarios y mide en una segunda ejecución durante diez minutos con veinte usuarios. Cada usuario solicita un ranking por segundo y alterna entre la portada y la ficha de `p001`. Por cada cuatro usuarios virtuales se asignan los perfiles `u001`, `u002`, `u001` y `new-user`. Para usar una sesión propia, indicar `SHOPFAST_LOAD_TOKEN` y `SHOPFAST_LOAD_USER` en el entorno del proceso.
+
+| Archivo generado | Qué revisar |
+| --- | --- |
+| `resumen.json` | Compara `observed_rps` con los 20 rankings/s propuestos. `measurement` incluye duración real, cantidad de solicitudes, errores y p50/p95/p99 en milisegundos para el total, la portada y la ficha. Los percentiles se calculan sobre las respuestas individuales por rango más cercano. |
+| `recursos.csv` | Registra CPU y memoria en MiB por contenedor cada diez segundos durante la medición. `resources` en el resumen indica cantidad, cobertura temporal, fallos de muestreo, promedio y pico por servicio y para los seis contenedores en conjunto. En Docker, 100 % de CPU equivale a un núcleo lógico. |
+| `medicion_stats.csv` y `medicion_stats_history.csv` | Contienen las estadísticas y la evolución temporal de Locust. `ranking/home` y `ranking/product` identifican las solicitudes evaluadas. `preparacion/sesion` figura aparte y se excluye del caudal y los percentiles del resumen. |
+
+Los umbrales son p95 inferior a 500 ms y menos de 1 % de errores. `latency_and_error_thresholds_met` evalúa ambos para el total y para cada contexto. El caudal efectivo se informa por separado y depende de las respuestas recibidas. La ejecución devuelve un código de error si falta un contexto, falla un umbral o faltan muestras de recursos. Una nueva ejecución conserva las mediciones anteriores en la carpeta y escribe el nuevo resultado en una subcarpeta fechada.
+
+Para aplicar Locust a los procesos de `run_local.py` en los puertos predeterminados, establecer las mismas variables de cuota y demostración antes de iniciarlos, y ejecutar el comando de carga sin `--compose`, con `--output-dir evidence/locust-python`. Ese modo mide HTTP entre procesos y guarda las métricas de Locust. La medición de recursos requiere el despliegue en Docker Compose.
 
 ## Medición HTTP local reproducible
 

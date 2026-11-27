@@ -58,16 +58,25 @@ Los CSV y la descripción del dataset están en [data](data/README.md). [La eval
 
 ## Verificación para la entrega
 
-La pauta pide entregar el código y el informe de diez páginas, adjuntar capturas y demostrar el sistema funcionando durante la defensa. El equipo indicó que el docente autorizó la ejecución local. [El informe](docs/Informe_tecnico_EP3_ShopFast.docx) distingue los resultados medidos de la validación que falta en el computador de la demostración.
+La entrega en AVA incluye los dos PDF y el enlace al repositorio. La demostración se realiza en el computador del equipo.
 
-Las capturas de [un cliente con historial](evidence/capturas/01-dashboard-personalizado-wsgi.png) y [un cliente nuevo](evidence/capturas/02-dashboard-cliente-nuevo-wsgi.png) muestran Chrome renderizando respuestas reales del modelo sintético. En esta prueba de interfaz, el navegador entregó las solicitudes directamente a la aplicación WSGI mediante un adaptador de pruebas, sin una conexión TCP entre los servicios.
+| Material | Archivo |
+|---|---|
+| Informe técnico, 10 páginas | [PDF](docs/EP3_Equipo_Aguilera_Marin_Castillo.pdf) · [Word editable](docs/Informe_tecnico_EP3_ShopFast.docx) |
+| Presentación y guion para la defensa, 6 diapositivas | [PDF](docs/EP3_Presentacion_Equipo_Aguilera_Marin_Castillo.pdf) · [PowerPoint con notas](docs/EP3_Presentacion_Equipo_Aguilera_Marin_Castillo.pptx) |
 
-La suite cubre autenticación, autorización, límites de solicitudes, rankings, respaldo por popularidad, confirmación de eventos y persistencia idempotente. El resultado de la sesión de desarrollo está en [el registro de pruebas](evidence/pruebas-locales.txt). Los dos ensayos que necesitan TCP de loopback se omiten solamente si el sistema restringe esa conexión. En esta sesión se comprobó el manifiesto Compose y los certificados locales. Quedan por verificar la ejecución del conjunto RabbitMQ/MySQL y la prueba de carga Locust por red en el equipo de la defensa.
+Las [36 pruebas automatizadas](evidence/pruebas-locales.txt) pasaron. La [verificación HTTP con SQLite](evidence/verificacion_http_local.json) pasó nueve comprobaciones. En la prueba de duplicados, la API respondió 202 a ambos envíos del mismo clic y el consumidor guardó una sola fila. La cola terminó vacía. Las capturas de Chrome muestran la [portada personalizada](evidence/capturas/01-personalizado-http.png), la [ficha con el clic aceptado](evidence/capturas/02-ficha-clic-http.png) y el [ranking por popularidad de un cliente nuevo](evidence/capturas/03-popularidad-http.png).
 
-Con el demo Python abierto, este comando consulta ambos servicios por HTTP, registra dos veces un clic y verifica que SQLite conserve una sola fila. Genera el informe sin guardar credenciales.
+Con la demo Python abierta, se puede repetir la verificación así.
 
 ```powershell
 python scripts/verificar_local.py --sqlite var/events.sqlite3 --output evidence/verificacion_http_local.json
 ```
 
-Para Compose, ejecutar `python scripts/verificar_local.py --compose --output evidence/verificacion_http_compose.json`. En ese modo el verificador comprueba la aceptación de los eventos por la API y busca en MySQL la única fila correspondiente al clic duplicado.
+Para probar el despliegue completo, abrir Docker Desktop, liberar los puertos de la demo Python y ejecutar desde la raíz del repositorio en PowerShell.
+
+```powershell
+.\scripts\validar_entrega.ps1
+```
+
+El comando verifica HTTPS y el recorrido de un clic por RabbitMQ hasta MySQL. Genera `evidence/verificacion_http_compose.json` y `evidence/estado_compose.txt`. Después ejecuta Locust durante un minuto de calentamiento y diez minutos de medición. El directorio `evidence/locust-compose/` guarda los percentiles, el throughput, los errores y el consumo de CPU y memoria. Para repetir únicamente la integración, usar `-SoloIntegracion`.

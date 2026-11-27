@@ -1,0 +1,40 @@
+{
+  "generated_utc": "2026-11-27T04:29:16.644251+00:00",
+  "source": "Chrome local con solicitudes HTTP TCP a la API, inferencia HTTP independiente y worker SQLite",
+  "api": "http://127.0.0.1:58253",
+  "model": "http://127.0.0.1:58254",
+  "browser_screens": {
+    "home": {
+      "client": "u001",
+      "origin": "Modelo personalizado",
+      "version": "svd-387e1a7de550",
+      "request_id": "614ec570fdc34085b9de55498f95e670",
+      "count": 10,
+      "first": "Monitor 24 pulgadas"
+    },
+    "detail": {
+      "client": "u001",
+      "origin": "Modelo personalizado",
+      "version": "svd-387e1a7de550",
+      "request_id": "02b88d25bd2a4a9fa125d8538520ad21",
+      "count": 5,
+      "first": "Hub USB-C"
+    },
+    "cold": {
+      "client": "new-user",
+      "origin": "Más vendidos",
+      "version": "svd-387e1a7de550",
+      "request_id": "dc3ba0ff529f4a2291f2525c7d0bed3c",
+      "count": 10,
+      "first": "Tarjeta SD"
+    },
+    "eventId": "0e4d6f9c-7c84-43f7-9a56-74b5a4164356",
+    "status": 202
+  },
+  "observed_click_in_sqlite": {
+    "event_id": "0e4d6f9c-7c84-43f7-9a56-74b5a4164356",
+    "user_id": "u001",
+    "product_id": "p007",
+    "event_type": "click"
+  }
+}

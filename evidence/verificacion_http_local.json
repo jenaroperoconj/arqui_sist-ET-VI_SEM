@@ -1,0 +1,65 @@
+{
+  "started_utc": "2026-11-27T04:29:11.009813+00:00",
+  "api": "http://127.0.0.1:58253",
+  "model": "http://127.0.0.1:58254",
+  "transport": "HTTP local",
+  "checks": [
+    {
+      "check": "Modelo responde a GET /ping",
+      "status": "passed",
+      "model_version": "svd-387e1a7de550"
+    },
+    {
+      "check": "API lista para invocar el modelo por HTTP",
+      "status": "passed"
+    },
+    {
+      "check": "OpenAPI expone los contratos de lectura y registro",
+      "status": "passed",
+      "openapi": "3.0.3"
+    },
+    {
+      "check": "Sesiones de los perfiles de demostración",
+      "status": "passed",
+      "profiles": [
+        "u001",
+        "new-user"
+      ]
+    },
+    {
+      "check": "Portada con Top 10 personalizado",
+      "status": "passed",
+      "items": 10,
+      "fallback": false
+    },
+    {
+      "check": "Ficha con Top 5 y exclusión del producto visible",
+      "status": "passed",
+      "items": 5,
+      "excluded": "p007",
+      "fallback": false
+    },
+    {
+      "check": "Portada de cliente nuevo con respaldo",
+      "status": "passed",
+      "items": 10,
+      "fallback": true
+    },
+    {
+      "check": "Dos envíos del mismo clic reciben HTTP 202",
+      "status": "passed",
+      "event_id": "f1761ba5-e099-44c3-9646-5b555b6d6bed",
+      "accepted_count": 2
+    },
+    {
+      "check": "Persistencia idempotente del evento",
+      "status": "passed",
+      "sink": "sqlite",
+      "persisted_rows": 1,
+      "pending": 0,
+      "dead_letters": 0
+    }
+  ],
+  "status": "passed",
+  "finished_utc": "2026-11-27T04:29:11.426004+00:00"
+}
