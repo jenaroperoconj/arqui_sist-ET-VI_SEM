@@ -1,0 +1,33 @@
+id,name,category,price_clp,available
+p001,Audífonos Bluetooth,Audio,39990,1
+p002,Parlante portátil,Audio,29990,1
+p003,Barra de sonido,Audio,89990,1
+p004,Micrófono USB,Audio,44990,1
+p005,Teclado mecánico,Computación,59990,1
+p006,Mouse inalámbrico,Computación,19990,1
+p007,Monitor 24 pulgadas,Computación,129990,1
+p008,Hub USB-C,Computación,24990,1
+p009,Trípode de viaje,Fotografía,29990,1
+p010,Luz LED,Fotografía,34990,1
+p011,Cámara compacta,Fotografía,249990,1
+p012,Tarjeta SD,Fotografía,19990,1
+p013,Enchufe inteligente,Hogar conectado,14990,1
+p014,Lámpara Wi-Fi,Hogar conectado,11990,1
+p015,Sensor de puerta,Hogar conectado,16990,1
+p016,Timbre con cámara,Hogar conectado,59990,1
+p017,Cargador USB-C,Telefonía,21990,1
+p018,Batería externa,Telefonía,29990,1
+p019,Soporte de escritorio,Telefonía,9990,1
+p020,Cable trenzado,Telefonía,7990,1
+p021,Control inalámbrico,Videojuegos,49990,1
+p022,Mousepad extendido,Videojuegos,14990,1
+p023,Volante de carreras,Videojuegos,149990,1
+p024,Base de carga,Videojuegos,24990,1
+p025,Router Wi-Fi,Redes,59990,1
+p026,Extensor de red,Redes,29990,1
+p027,Switch gigabit,Redes,24990,1
+p028,Adaptador Ethernet,Redes,16990,1
+p029,SSD portátil,Almacenamiento,74990,1
+p030,Disco externo,Almacenamiento,64990,1
+p031,Pendrive USB,Almacenamiento,9990,1
+p032,Lector de tarjetas,Almacenamiento,12990,0

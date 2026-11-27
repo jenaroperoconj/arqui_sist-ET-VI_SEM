@@ -1,0 +1,16 @@
+*
+!requirements.txt
+!shopfast/
+!shopfast/*.py
+!shopfast/openapi.json
+!dashboard/
+!dashboard/*.html
+!dashboard/*.css
+!dashboard/*.js
+!artifacts/
+!artifacts/model.json
+!deploy/
+!deploy/certificates.py
+!model_server.py
+**/__pycache__
+**/*.pyc

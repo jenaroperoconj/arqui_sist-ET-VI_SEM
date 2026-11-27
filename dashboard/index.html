@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Recomendaciones · ShopFast</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span>ShopFast</div>
+      <span class="area-name">Analítica de productos</span>
+      <span id="connection" class="connection" data-state="waiting"><i aria-hidden="true"></i><span>Conectando</span></span>
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <h1>Recomendaciones de productos</h1>
+      <p>Explora el ranking de cada cliente en la portada de la tienda o en la ficha de un producto.</p>
+    </header>
+
+    <section id="access" class="panel access" aria-labelledby="access-heading" hidden>
+      <h2 id="access-heading">Acceso a la API</h2>
+      <p>Ingresa el identificador del cliente y su token de acceso al e-commerce.</p>
+      <form id="access-form">
+        <label>Cliente<input id="manual-user" required maxlength="128" autocomplete="off" placeholder="u001"></label>
+        <label>Token JWT<input type="password" id="manual-token" required autocomplete="off" spellcheck="false"></label>
+        <button class="primary" type="submit">Conectar</button>
+      </form>
+    </section>
+
+    <section class="panel controls" aria-label="Configurar recomendaciones">
+      <label class="profile-field" for="profile">Perfil de cliente
+        <select id="profile" disabled><option>Conectando…</option></select>
+      </label>
+      <fieldset class="context-field" disabled>
+        <legend>Ubicación en la tienda</legend>
+        <div class="segments">
+          <button id="home-tab" type="button" aria-pressed="true">Portada <span>Top 10</span></button>
+          <button id="product-tab" type="button" aria-pressed="false">Ficha <span>Top 5</span></button>
+        </div>
+      </fieldset>
+      <label id="product-field" class="product-field" for="product" hidden>Producto de referencia
+        <select id="product" disabled></select>
+      </label>
+      <button id="refresh" type="button" class="secondary refresh" disabled>Actualizar</button>
+    </section>
+
+    <div class="workspace">
+      <section class="panel ranking" aria-labelledby="ranking-heading">
+        <header class="panel-head">
+          <div><p class="eyebrow">Ranking</p><h2 id="ranking-heading">Recomendado para ti</h2></div>
+          <span id="item-count" class="count" hidden></span>
+        </header>
+        <p id="ranking-note" class="ranking-note" hidden></p>
+        <p id="results-state" class="state" role="status">Conectando con el servicio de recomendaciones…</p>
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table>
+            <caption class="sr-only">Ranking ordenado de productos recomendados</caption>
+            <thead><tr><th scope="col">Pos.</th><th scope="col">Producto</th><th scope="col" class="numeric">Precio</th><th scope="col" class="numeric">Puntaje</th><th scope="col"><span class="sr-only">Acción</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <aside>
+        <section class="panel inspection" aria-labelledby="query-heading">
+          <p class="eyebrow">Trazabilidad</p><h2 id="query-heading">Detalle de la consulta</h2>
+          <dl>
+            <div><dt>Cliente</dt><dd id="query-user">—</dd></div>
+            <div><dt>Origen del ranking</dt><dd><span id="source">—</span></dd></div>
+            <div><dt>Versión del modelo</dt><dd class="mono" id="version">—</dd></div>
+            <div><dt>Identificador de solicitud</dt><dd class="mono" id="request-id">—</dd></div>
+          </dl>
+        </section>
+        <section class="panel activity" aria-labelledby="event-heading">
+          <p class="eyebrow">Interacciones</p><h2 id="event-heading">Último clic</h2>
+          <p id="event-status" aria-live="polite">Al abrir una ficha desde el ranking, verás aquí la respuesta de la API.</p>
+          <p id="event-id" class="mono" hidden></p>
+          <button id="retry-event" type="button" class="secondary" hidden>Reintentar registro</button>
+        </section>
+      </aside>
+    </div>
+    <noscript>Activa JavaScript para consultar el ranking y registrar interacciones.</noscript>
+  </main>
+</body>
+</html>

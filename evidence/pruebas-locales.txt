@@ -1,0 +1,51 @@
+ShopFast · pruebas locales
+2026-11-27T02:41:40.958045+00:00 UTC
+Python 3.12.10 / Windows
+SHA-256 modelo: 53eb1b2c3a683df1456ef9c8cd7a02d056f1162392cf295272d84ccb26e732b3
+
+test_accepted_event_reaches_real_local_database (test_api.ApiTest.test_accepted_event_reaches_real_local_database) ... ok
+test_broker_failure_returns_503 (test_api.ApiTest.test_broker_failure_returns_503) ... ok
+test_contract_and_readiness_are_public (test_api.ApiTest.test_contract_and_readiness_are_public) ... ok
+test_expired_and_tampered_tokens_are_rejected (test_api.ApiTest.test_expired_and_tampered_tokens_are_rejected) ... ok
+test_home_has_ten_available_unique_products (test_api.ApiTest.test_home_has_ten_available_unique_products) ... ok
+test_http_adapter_serializes_the_inference_contract (test_api.ApiTest.test_http_adapter_serializes_the_inference_contract) ... ok
+test_http_model_is_invoked_with_requested_candidates (test_api.ApiTest.test_http_model_is_invoked_with_requested_candidates) ... skipped 'El sandbox Windows bloquea TCP en loopback (10013).'
+test_invalid_event_is_not_enqueued (test_api.ApiTest.test_invalid_event_is_not_enqueued) ... ok
+test_model_timeout_recovers_or_returns_unavailable (test_api.ApiTest.test_model_timeout_recovers_or_returns_unavailable) ... inference_fallback error_type=TimeoutError
+inference_fallback error_type=TimeoutError
+ok
+test_product_detail_excludes_viewed_product (test_api.ApiTest.test_product_detail_excludes_viewed_product) ... ok
+test_public_demo_cannot_confirm_a_purchase (test_api.ApiTest.test_public_demo_cannot_confirm_a_purchase) ... ok
+test_ranking_is_bound_to_token_subject (test_api.ApiTest.test_ranking_is_bound_to_token_subject) ... ok
+test_rate_limit_is_applied_per_subject (test_api.ApiTest.test_rate_limit_is_applied_per_subject) ... ok
+test_redelivered_event_persists_once (test_api.ApiTest.test_redelivered_event_persists_once) ... ok
+test_unknown_user_uses_popular_products (test_api.ApiTest.test_unknown_user_uses_popular_products) ... ok
+test_acknowledged_event_survives_reopen_then_reaches_sink (test_events.LocalDeliveryTests.test_acknowledged_event_survives_reopen_then_reaches_sink) ... ok
+test_bad_event_is_quarantined_and_next_event_survives (test_events.LocalDeliveryTests.test_bad_event_is_quarantined_and_next_event_survives) ... ok
+test_concurrent_drains_do_not_double_count (test_events.LocalDeliveryTests.test_concurrent_drains_do_not_double_count) ... ok
+test_duplicate_delivery_keeps_one_interaction (test_events.LocalDeliveryTests.test_duplicate_delivery_keeps_one_interaction) ... ok
+test_sink_failure_leaves_the_original_pending (test_events.LocalDeliveryTests.test_sink_failure_leaves_the_original_pending) ... ok
+test_storage_failure_is_reported_as_unavailable (test_events.LocalDeliveryTests.test_storage_failure_is_reported_as_unavailable) ... ok
+test_commit_precedes_ack (test_events.RabbitCallbackTests.test_commit_precedes_ack) ... ok
+test_final_failure_goes_to_dead_letter_queue (test_events.RabbitCallbackTests.test_final_failure_goes_to_dead_letter_queue) ... ok
+test_unavailable_sink_republishes_before_ack (test_events.RabbitCallbackTests.test_unavailable_sink_republishes_before_ack) ... ok
+test_unconfirmed_republish_leaves_original_unacknowledged (test_events.RabbitCallbackTests.test_unconfirmed_republish_leaves_original_unacknowledged) ... ok
+test_invalid_invocation_returns_400 (test_model.ModelHTTPTests.test_invalid_invocation_returns_400) ... 127.0.0.1 - - [26/Nov/2026 23:41:40] "POST /invocations HTTP/1.0" 400 -
+ok
+test_invocation_matches_loaded_model (test_model.ModelHTTPTests.test_invocation_matches_loaded_model) ... 127.0.0.1 - - [26/Nov/2026 23:41:40] "POST /invocations HTTP/1.0" 200 -
+ok
+test_ping_reports_loaded_model (test_model.ModelHTTPTests.test_ping_reports_loaded_model) ... 127.0.0.1 - - [26/Nov/2026 23:41:40] "GET /ping HTTP/1.0" 200 -
+ok
+test_tcp_ping (test_model.ModelHTTPTests.test_tcp_ping) ... skipped 'Conexión TCP local bloqueada por el entorno: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso'
+test_cold_start_follows_popularity (test_model.RecommenderTests.test_cold_start_follows_popularity) ... ok
+test_evaluation_cold_cohort_matches_popularity_and_counts_all_pairs (test_model.RecommenderTests.test_evaluation_cold_cohort_matches_popularity_and_counts_all_pairs) ... ok
+test_invalid_candidates_rejected (test_model.RecommenderTests.test_invalid_candidates_rejected) ... ok
+test_known_users_receive_personalized_rankings (test_model.RecommenderTests.test_known_users_receive_personalized_rankings) ... ok
+test_only_unique_available_candidates_are_returned (test_model.RecommenderTests.test_only_unique_available_candidates_are_returned) ... ok
+test_nearest_rank_percentiles_and_error_rate (test_performance_summary.PerformanceSummaryTests.test_nearest_rank_percentiles_and_error_rate) ... ok
+test_single_sample_has_equal_percentiles (test_performance_summary.PerformanceSummaryTests.test_single_sample_has_equal_percentiles) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 2.022s
+
+OK (skipped=2)
