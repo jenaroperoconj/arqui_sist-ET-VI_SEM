@@ -1,0 +1,79 @@
+{
+  "kind": "local_wsgi_processing_benchmark",
+  "tool": "Python stdlib WSGI test client",
+  "started_utc": "2026-11-27T02:39:04.884228+00:00",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "target": "WSGI in-process",
+  "server": "shopfast.api:create_app",
+  "model_mode": "modelo embebido",
+  "includes_tcp": false,
+  "model_version": "svd-387e1a7de550",
+  "model_sha256": "53eb1b2c3a683df1456ef9c8cd7a02d056f1162392cf295272d84ccb26e732b3",
+  "event_mode": "sqlite (sin escribir eventos, solo lectura de ranking)",
+  "max_requests_per_subject_per_minute": 2400,
+  "dataset": "sintético ShopFast",
+  "warmup_excluded": {
+    "duration_s": 10,
+    "target_rps": 5,
+    "requests": 50
+  },
+  "profile": {
+    "target_rps": 20,
+    "scheduled_duration_s": 60,
+    "measured_duration_s": 60.0,
+    "profiles_per_cycle": [
+      "u001",
+      "u002",
+      "u001",
+      "new-user"
+    ],
+    "home_fraction": 0.5,
+    "product_fraction": 0.5,
+    "percentile_method": "nearest rank"
+  },
+  "overall": {
+    "requests": 1200,
+    "errors": 0,
+    "outcomes": {
+      "ok": 1200
+    },
+    "error_percent": 0.0,
+    "throughput_rps": 20.0,
+    "latency_ms": {
+      "p50": 0.863,
+      "p95": 1.241,
+      "p99": 1.818
+    }
+  },
+  "by_context": {
+    "home": {
+      "requests": 600,
+      "errors": 0,
+      "outcomes": {
+        "ok": 600
+      },
+      "error_percent": 0.0,
+      "throughput_rps": 10.0,
+      "latency_ms": {
+        "p50": 0.91,
+        "p95": 1.299,
+        "p99": 1.902
+      }
+    },
+    "product": {
+      "requests": 600,
+      "errors": 0,
+      "outcomes": {
+        "ok": 600
+      },
+      "error_percent": 0.0,
+      "throughput_rps": 10.0,
+      "latency_ms": {
+        "p50": 0.818,
+        "p95": 1.163,
+        "p99": 1.45
+      }
+    }
+  }
+}

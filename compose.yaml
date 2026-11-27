@@ -1,0 +1,146 @@
+name: shopfast
+
+x-app: &app
+  image: shopfast-app:local
+  build: {context: ., target: app}
+
+x-broker: &broker
+  SHOPFAST_EVENT_MODE: rabbitmq
+  SHOPFAST_AMQP_URL: amqps://shopfast:${RABBITMQ_PASSWORD:?Ejecutar python deploy/init_env.py}@rabbitmq:5671/%2F
+  SHOPFAST_AMQP_CA: /trust/ca.pem
+
+services:
+  certificates:
+    <<: *app
+    user: "0:0"
+    command: ["python", "deploy/certificates.py"]
+    network_mode: none
+    volumes:
+      - trust:/trust
+      - api_tls:/keys/api
+      - mysql_tls:/keys/mysql
+      - rabbit_tls:/keys/rabbitmq
+      - web_tls:/keys/localhost
+
+  model:
+    build: {context: ., target: model}
+    environment:
+      SHOPFAST_MODEL_HOST: 0.0.0.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/ping', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    hostname: rabbitmq
+    restart: unless-stopped
+    depends_on:
+      certificates: {condition: service_completed_successfully}
+    environment:
+      RABBITMQ_DEFAULT_USER: shopfast
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?}
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+      - rabbit_tls:/tls:ro
+      - ./deploy/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    depends_on:
+      certificates: {condition: service_completed_successfully}
+    environment:
+      MYSQL_DATABASE: shopfast
+      MYSQL_USER: shopfast
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+    command: ["--require-secure-transport=ON", "--ssl-ca=/tls/ca.pem", "--ssl-cert=/tls/cert.pem", "--ssl-key=/tls/key.pem"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - mysql_tls:/tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$${MYSQL_PASSWORD}\" mysql --protocol=TCP -h mysql --ssl-mode=VERIFY_IDENTITY --ssl-ca=/tls/ca.pem -u shopfast -D shopfast -Nse 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    <<: *app
+    restart: unless-stopped
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      mysql: {condition: service_healthy}
+    environment:
+      <<: *broker
+      SHOPFAST_MYSQL_HOST: mysql
+      SHOPFAST_MYSQL_PORT: 3306
+      SHOPFAST_MYSQL_DATABASE: shopfast
+      SHOPFAST_MYSQL_USER: shopfast
+      SHOPFAST_MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+      SHOPFAST_MYSQL_SSL_CA: /trust/ca.pem
+    command: ["python", "-m", "shopfast.events", "worker"]
+    volumes:
+      - trust:/trust:ro
+
+  api:
+    <<: *app
+    restart: unless-stopped
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      model: {condition: service_healthy}
+    environment:
+      <<: *broker
+      SHOPFAST_JWT_SECRET: ${SHOPFAST_JWT_SECRET:?Ejecutar python deploy/init_env.py}
+      SHOPFAST_DEMO_ENABLED: ${SHOPFAST_DEMO_ENABLED:-0}
+      SHOPFAST_RATE_LIMIT: ${SHOPFAST_RATE_LIMIT:-180}
+      SHOPFAST_MODEL_URL: http://model:8080/invocations
+      SHOPFAST_MODEL_PATH: /app/artifacts/model.json
+    volumes:
+      - api_tls:/tls:ro
+      - trust:/trust:ro
+    command:
+      - gunicorn
+      - --bind=0.0.0.0:8000
+      - --certfile=/tls/cert.pem
+      - --keyfile=/tls/key.pem
+      - --workers=1
+      - --threads=8
+      - --access-logfile=-
+      - "--access-logformat=request_id=%({x-request-id}o)s method=%(m)s path=%(U)s status=%(s)s duration_us=%(D)s"
+      - shopfast.api:create_app()
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://api:8000/ready',context=ssl.create_default_context(cafile='/trust/ca.pem'),timeout=4).close()"]
+      interval: 15s
+      timeout: 6s
+      retries: 12
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8000:80"
+      - "127.0.0.1:8443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - trust:/trust:ro
+      - web_tls:/tls:ro
+
+volumes:
+  trust:
+  api_tls:
+  mysql_tls:
+  rabbit_tls:
+  web_tls:
+  rabbit_data:
+  mysql_data:

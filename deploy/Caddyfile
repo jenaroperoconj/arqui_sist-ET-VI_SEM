@@ -1,0 +1,20 @@
+{
+    auto_https disable_redirects
+}
+
+(shopfast_api) {
+    reverse_proxy https://api:8000 {
+        transport http {
+            tls_trust_pool file /trust/ca.pem
+        }
+    }
+}
+
+http://:80 {
+    import shopfast_api
+}
+
+https://localhost {
+    tls /tls/cert.pem /tls/key.pem
+    import shopfast_api
+}

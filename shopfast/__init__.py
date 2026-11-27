@@ -1,0 +1,1 @@
+"""ShopFast product recommendations."""

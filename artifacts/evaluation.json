@@ -1,0 +1,472 @@
+{
+  "dataset": "ShopFast synthetic electronics v1",
+  "synthetic": true,
+  "model_version": "svd-387e1a7de550",
+  "implementation": "Python standard library",
+  "parameters": {
+    "factors": 50,
+    "epochs": 20,
+    "learning_rate": 0.015,
+    "regularization": 0.02,
+    "seed": 1102
+  },
+  "validation_from_utc": "2026-02-01",
+  "test_from_utc": "2026-03-01",
+  "catalog_products": 32,
+  "eligible_products": 31,
+  "train_users": 72,
+  "train_ratings": 1584,
+  "train_purchases": 303,
+  "validation_purchases": 160,
+  "test_purchases": 160,
+  "dataset_sha256": {
+    "catalog.csv": "9bb18a4679e84a799c940d3d36bff9223cab380cab3d445f3922b4141c6fc8b6",
+    "events.csv": "d1dcf96409ebb0276d0c2292ea402ce7f16f180030a8642b8ea2c02c1f3aedec"
+  },
+  "zero_denominator": "0 for ratios; null for macro means without queries",
+  "ground_truth": "Purchased in the holdout window. Unobserved eligible pairs count as negatives.",
+  "validation": {
+    "top10": {
+      "all": {
+        "svd_with_fallback": {
+          "queries": 80,
+          "eligible_pairs": 2480,
+          "confusion": {
+            "tp": 140,
+            "fp": 660,
+            "fn": 20,
+            "tn": 1660
+          },
+          "accuracy": 0.725806,
+          "precision": 0.175,
+          "recall": 0.875,
+          "f1": 0.291667,
+          "macro_precision_at_k": 0.175,
+          "macro_recall_at_k": 0.875,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 80,
+          "eligible_pairs": 2480,
+          "confusion": {
+            "tp": 53,
+            "fp": 747,
+            "fn": 107,
+            "tn": 1573
+          },
+          "accuracy": 0.655645,
+          "precision": 0.06625,
+          "recall": 0.33125,
+          "f1": 0.110417,
+          "macro_precision_at_k": 0.06625,
+          "macro_recall_at_k": 0.33125,
+          "catalog_coverage": 0.322581
+        }
+      },
+      "known": {
+        "svd_with_fallback": {
+          "queries": 72,
+          "eligible_pairs": 2232,
+          "confusion": {
+            "tp": 133,
+            "fp": 587,
+            "fn": 11,
+            "tn": 1501
+          },
+          "accuracy": 0.732079,
+          "precision": 0.184722,
+          "recall": 0.923611,
+          "f1": 0.30787,
+          "macro_precision_at_k": 0.184722,
+          "macro_recall_at_k": 0.923611,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 72,
+          "eligible_pairs": 2232,
+          "confusion": {
+            "tp": 46,
+            "fp": 674,
+            "fn": 98,
+            "tn": 1414
+          },
+          "accuracy": 0.654122,
+          "precision": 0.063889,
+          "recall": 0.319444,
+          "f1": 0.106481,
+          "macro_precision_at_k": 0.063889,
+          "macro_recall_at_k": 0.319444,
+          "catalog_coverage": 0.322581
+        }
+      },
+      "cold": {
+        "svd_with_fallback": {
+          "queries": 8,
+          "eligible_pairs": 248,
+          "confusion": {
+            "tp": 7,
+            "fp": 73,
+            "fn": 9,
+            "tn": 159
+          },
+          "accuracy": 0.669355,
+          "precision": 0.0875,
+          "recall": 0.4375,
+          "f1": 0.145833,
+          "macro_precision_at_k": 0.0875,
+          "macro_recall_at_k": 0.4375,
+          "catalog_coverage": 0.322581
+        },
+        "popularity": {
+          "queries": 8,
+          "eligible_pairs": 248,
+          "confusion": {
+            "tp": 7,
+            "fp": 73,
+            "fn": 9,
+            "tn": 159
+          },
+          "accuracy": 0.669355,
+          "precision": 0.0875,
+          "recall": 0.4375,
+          "f1": 0.145833,
+          "macro_precision_at_k": 0.0875,
+          "macro_recall_at_k": 0.4375,
+          "catalog_coverage": 0.322581
+        }
+      }
+    },
+    "top5": {
+      "all": {
+        "svd_with_fallback": {
+          "queries": 80,
+          "eligible_pairs": 2400,
+          "confusion": {
+            "tp": 99,
+            "fp": 301,
+            "fn": 61,
+            "tn": 1939
+          },
+          "accuracy": 0.849167,
+          "precision": 0.2475,
+          "recall": 0.61875,
+          "f1": 0.353571,
+          "macro_precision_at_k": 0.2475,
+          "macro_recall_at_k": 0.61875,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 80,
+          "eligible_pairs": 2400,
+          "confusion": {
+            "tp": 29,
+            "fp": 371,
+            "fn": 131,
+            "tn": 1869
+          },
+          "accuracy": 0.790833,
+          "precision": 0.0725,
+          "recall": 0.18125,
+          "f1": 0.103571,
+          "macro_precision_at_k": 0.0725,
+          "macro_recall_at_k": 0.18125,
+          "catalog_coverage": 0.193548
+        }
+      },
+      "known": {
+        "svd_with_fallback": {
+          "queries": 72,
+          "eligible_pairs": 2160,
+          "confusion": {
+            "tp": 93,
+            "fp": 267,
+            "fn": 51,
+            "tn": 1749
+          },
+          "accuracy": 0.852778,
+          "precision": 0.258333,
+          "recall": 0.645833,
+          "f1": 0.369048,
+          "macro_precision_at_k": 0.258333,
+          "macro_recall_at_k": 0.645833,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 72,
+          "eligible_pairs": 2160,
+          "confusion": {
+            "tp": 23,
+            "fp": 337,
+            "fn": 121,
+            "tn": 1679
+          },
+          "accuracy": 0.787963,
+          "precision": 0.063889,
+          "recall": 0.159722,
+          "f1": 0.09127,
+          "macro_precision_at_k": 0.063889,
+          "macro_recall_at_k": 0.159722,
+          "catalog_coverage": 0.193548
+        }
+      },
+      "cold": {
+        "svd_with_fallback": {
+          "queries": 8,
+          "eligible_pairs": 240,
+          "confusion": {
+            "tp": 6,
+            "fp": 34,
+            "fn": 10,
+            "tn": 190
+          },
+          "accuracy": 0.816667,
+          "precision": 0.15,
+          "recall": 0.375,
+          "f1": 0.214286,
+          "macro_precision_at_k": 0.15,
+          "macro_recall_at_k": 0.375,
+          "catalog_coverage": 0.16129
+        },
+        "popularity": {
+          "queries": 8,
+          "eligible_pairs": 240,
+          "confusion": {
+            "tp": 6,
+            "fp": 34,
+            "fn": 10,
+            "tn": 190
+          },
+          "accuracy": 0.816667,
+          "precision": 0.15,
+          "recall": 0.375,
+          "f1": 0.214286,
+          "macro_precision_at_k": 0.15,
+          "macro_recall_at_k": 0.375,
+          "catalog_coverage": 0.16129
+        }
+      }
+    }
+  },
+  "test": {
+    "top10": {
+      "all": {
+        "svd_with_fallback": {
+          "queries": 80,
+          "eligible_pairs": 2480,
+          "confusion": {
+            "tp": 139,
+            "fp": 661,
+            "fn": 21,
+            "tn": 1659
+          },
+          "accuracy": 0.725,
+          "precision": 0.17375,
+          "recall": 0.86875,
+          "f1": 0.289583,
+          "macro_precision_at_k": 0.17375,
+          "macro_recall_at_k": 0.86875,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 80,
+          "eligible_pairs": 2480,
+          "confusion": {
+            "tp": 49,
+            "fp": 751,
+            "fn": 111,
+            "tn": 1569
+          },
+          "accuracy": 0.652419,
+          "precision": 0.06125,
+          "recall": 0.30625,
+          "f1": 0.102083,
+          "macro_precision_at_k": 0.06125,
+          "macro_recall_at_k": 0.30625,
+          "catalog_coverage": 0.322581
+        }
+      },
+      "known": {
+        "svd_with_fallback": {
+          "queries": 72,
+          "eligible_pairs": 2232,
+          "confusion": {
+            "tp": 135,
+            "fp": 585,
+            "fn": 9,
+            "tn": 1503
+          },
+          "accuracy": 0.733871,
+          "precision": 0.1875,
+          "recall": 0.9375,
+          "f1": 0.3125,
+          "macro_precision_at_k": 0.1875,
+          "macro_recall_at_k": 0.9375,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 72,
+          "eligible_pairs": 2232,
+          "confusion": {
+            "tp": 45,
+            "fp": 675,
+            "fn": 99,
+            "tn": 1413
+          },
+          "accuracy": 0.653226,
+          "precision": 0.0625,
+          "recall": 0.3125,
+          "f1": 0.104167,
+          "macro_precision_at_k": 0.0625,
+          "macro_recall_at_k": 0.3125,
+          "catalog_coverage": 0.322581
+        }
+      },
+      "cold": {
+        "svd_with_fallback": {
+          "queries": 8,
+          "eligible_pairs": 248,
+          "confusion": {
+            "tp": 4,
+            "fp": 76,
+            "fn": 12,
+            "tn": 156
+          },
+          "accuracy": 0.645161,
+          "precision": 0.05,
+          "recall": 0.25,
+          "f1": 0.083333,
+          "macro_precision_at_k": 0.05,
+          "macro_recall_at_k": 0.25,
+          "catalog_coverage": 0.322581
+        },
+        "popularity": {
+          "queries": 8,
+          "eligible_pairs": 248,
+          "confusion": {
+            "tp": 4,
+            "fp": 76,
+            "fn": 12,
+            "tn": 156
+          },
+          "accuracy": 0.645161,
+          "precision": 0.05,
+          "recall": 0.25,
+          "f1": 0.083333,
+          "macro_precision_at_k": 0.05,
+          "macro_recall_at_k": 0.25,
+          "catalog_coverage": 0.322581
+        }
+      }
+    },
+    "top5": {
+      "all": {
+        "svd_with_fallback": {
+          "queries": 80,
+          "eligible_pairs": 2400,
+          "confusion": {
+            "tp": 103,
+            "fp": 297,
+            "fn": 57,
+            "tn": 1943
+          },
+          "accuracy": 0.8525,
+          "precision": 0.2575,
+          "recall": 0.64375,
+          "f1": 0.367857,
+          "macro_precision_at_k": 0.2575,
+          "macro_recall_at_k": 0.64375,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 80,
+          "eligible_pairs": 2400,
+          "confusion": {
+            "tp": 19,
+            "fp": 381,
+            "fn": 141,
+            "tn": 1859
+          },
+          "accuracy": 0.7825,
+          "precision": 0.0475,
+          "recall": 0.11875,
+          "f1": 0.067857,
+          "macro_precision_at_k": 0.0475,
+          "macro_recall_at_k": 0.11875,
+          "catalog_coverage": 0.193548
+        }
+      },
+      "known": {
+        "svd_with_fallback": {
+          "queries": 72,
+          "eligible_pairs": 2160,
+          "confusion": {
+            "tp": 102,
+            "fp": 258,
+            "fn": 42,
+            "tn": 1758
+          },
+          "accuracy": 0.861111,
+          "precision": 0.283333,
+          "recall": 0.708333,
+          "f1": 0.404762,
+          "macro_precision_at_k": 0.283333,
+          "macro_recall_at_k": 0.708333,
+          "catalog_coverage": 1.0
+        },
+        "popularity": {
+          "queries": 72,
+          "eligible_pairs": 2160,
+          "confusion": {
+            "tp": 18,
+            "fp": 342,
+            "fn": 126,
+            "tn": 1674
+          },
+          "accuracy": 0.783333,
+          "precision": 0.05,
+          "recall": 0.125,
+          "f1": 0.071429,
+          "macro_precision_at_k": 0.05,
+          "macro_recall_at_k": 0.125,
+          "catalog_coverage": 0.193548
+        }
+      },
+      "cold": {
+        "svd_with_fallback": {
+          "queries": 8,
+          "eligible_pairs": 240,
+          "confusion": {
+            "tp": 1,
+            "fp": 39,
+            "fn": 15,
+            "tn": 185
+          },
+          "accuracy": 0.775,
+          "precision": 0.025,
+          "recall": 0.0625,
+          "f1": 0.035714,
+          "macro_precision_at_k": 0.025,
+          "macro_recall_at_k": 0.0625,
+          "catalog_coverage": 0.16129
+        },
+        "popularity": {
+          "queries": 8,
+          "eligible_pairs": 240,
+          "confusion": {
+            "tp": 1,
+            "fp": 39,
+            "fn": 15,
+            "tn": 185
+          },
+          "accuracy": 0.775,
+          "precision": 0.025,
+          "recall": 0.0625,
+          "f1": 0.035714,
+          "macro_precision_at_k": 0.025,
+          "macro_recall_at_k": 0.0625,
+          "catalog_coverage": 0.16129
+        }
+      }
+    }
+  }
+}
