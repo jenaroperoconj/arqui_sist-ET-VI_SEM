@@ -73,10 +73,10 @@ Con la demo Python abierta, se puede repetir la verificación así.
 python scripts/verificar_local.py --sqlite var/events.sqlite3 --output evidence/verificacion_http_local.json
 ```
 
-Para probar el despliegue completo, abrir Docker Desktop, liberar los puertos de la demo Python y ejecutar desde la raíz del repositorio en PowerShell.
+Para probar el despliegue completo, abrir Docker Desktop, liberar los puertos de la demo Python y ejecutar desde la raíz del repositorio.
 
 ```powershell
-.\scripts\validar_entrega.ps1
+python scripts/validar_entrega.py
 ```
 
-El comando verifica HTTPS y el recorrido de un clic por RabbitMQ hasta MySQL. Genera `evidence/verificacion_http_compose.json` y `evidence/estado_compose.txt`. Después ejecuta Locust durante un minuto de calentamiento y diez minutos de medición. El directorio `evidence/locust-compose/` guarda los percentiles, el throughput, los errores y el consumo de CPU y memoria. Para repetir únicamente la integración, usar `-SoloIntegracion`.
+El comando verifica HTTPS y el recorrido de un clic por RabbitMQ hasta MySQL. Genera `evidence/verificacion_http_compose.json` y `evidence/estado_compose.txt`. Después ejecuta Locust durante un minuto de calentamiento y diez minutos de medición. El directorio `evidence/locust-compose/` guarda los percentiles, el throughput, los errores y el consumo de CPU y memoria. Para repetir únicamente la integración, usar `--solo-integracion`.
