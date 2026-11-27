@@ -2,7 +2,9 @@
 
 ## Escenario Locust de la EP3
 
-Desde la raíz del repositorio, con Docker Desktop en funcionamiento y los puertos 8000 y 8080 disponibles, preparar el entorno en PowerShell. La cuota de prueba permite compartir los perfiles entre usuarios virtuales durante la medición.
+Para ejecutar la validación completa, abrir Docker Desktop y ejecutar `python scripts/validar_entrega.py` desde la raíz del proyecto. Esta opción crea un entorno Python para Locust y restaura la cuota de la API al terminar.
+
+Para preparar el entorno manualmente, con los puertos 8000, 8080 y 8443 disponibles, ejecutar estos comandos en PowerShell. La cuota de prueba permite compartir los perfiles entre usuarios virtuales durante la medición.
 
 ```powershell
 python -m pip install locust==2.31.8
