@@ -128,6 +128,11 @@ services:
     restart: unless-stopped
     depends_on:
       api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
     ports:
       - "127.0.0.1:8000:80"
       - "127.0.0.1:8443:443"

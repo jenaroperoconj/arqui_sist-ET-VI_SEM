@@ -227,7 +227,7 @@ def main():
     parser.add_argument("--output", type=Path, help="Guardar el JSON de esta ejecución en la ruta indicada.")
     args = parser.parse_args()
     report = {"started_utc": datetime.now(timezone.utc).isoformat(),
-              "api": args.api, "model": args.model, "transport": "HTTP local",
+              "api": args.api, "model": args.model, "transport": urlsplit(args.api).scheme.upper() + " local",
               "checks": [], "status": "failed"}
     try:
         context = ssl.create_default_context(cafile=args.ca)
