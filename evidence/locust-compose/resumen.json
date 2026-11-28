@@ -1,0 +1,107 @@
+{
+  "tool": "Locust 2.31.8",
+  "host": "http://127.0.0.1:8000",
+  "model_version": "svd-387e1a7de550",
+  "target_rps": 20,
+  "observed_rps": 19.81741661957723,
+  "observed_minus_target_rps": -0.1825833804227699,
+  "planned_seconds": 600,
+  "warmup_seconds": 60,
+  "measurement": {
+    "started_utc": "2026-11-28T21:41:12.472564+00:00",
+    "finished_utc": "2026-11-28T21:51:06.906033+00:00",
+    "elapsed_s": 599.9268334630001,
+    "percentile_method": "nearest rank, individual Locust HTTP responses",
+    "overall": {
+      "requests": 11889,
+      "errors": 0,
+      "error_percent": 0.0,
+      "throughput_rps": 19.81741661957723,
+      "latency_ms": {
+        "p50": 6.236225999998624,
+        "p95": 14.623500999960015,
+        "p99": 23.458844000060708
+      }
+    },
+    "by_context": {
+      "ranking/home": {
+        "requests": 5945,
+        "errors": 0,
+        "error_percent": 0.0,
+        "throughput_rps": 9.909541744754533,
+        "latency_ms": {
+          "p50": 6.187631999978294,
+          "p95": 14.469299999973373,
+          "p99": 23.807205000025533
+        }
+      },
+      "ranking/product": {
+        "requests": 5944,
+        "errors": 0,
+        "error_percent": 0.0,
+        "throughput_rps": 9.9078748748227,
+        "latency_ms": {
+          "p50": 6.279217999917819,
+          "p95": 14.8446690000128,
+          "p99": 23.00842699992245
+        }
+      }
+    }
+  },
+  "locust_exit_code": 0,
+  "latency_and_error_thresholds_met": true,
+  "resources": {
+    "sample_count": 60,
+    "first_utc": "2026-11-28T21:41:22.301398+00:00",
+    "last_utc": "2026-11-28T21:51:06.905124+00:00",
+    "sampling_span_seconds": 584.603726,
+    "interval_target_s": 10,
+    "cpu_basis": "Docker stats: 100% = one logical CPU",
+    "all_containers": {
+      "cpu_mean_percent": 75.19733333333333,
+      "cpu_peak_percent": 861.6699999999998,
+      "memory_mean_mib": 674.614,
+      "memory_peak_mib": 757.5400000000001
+    },
+    "by_service": {
+      "api": {
+        "cpu_mean_percent": 4.4013333333333335,
+        "cpu_peak_percent": 21.9,
+        "memory_mean_mib": 46.36183333333334,
+        "memory_peak_mib": 59.14
+      },
+      "model": {
+        "cpu_mean_percent": 2.5763333333333334,
+        "cpu_peak_percent": 18.32,
+        "memory_mean_mib": 14.196666666666667,
+        "memory_peak_mib": 14.54
+      },
+      "mysql": {
+        "cpu_mean_percent": 1.0225,
+        "cpu_peak_percent": 2.97,
+        "memory_mean_mib": 438.33500000000004,
+        "memory_peak_mib": 439.8
+      },
+      "rabbitmq": {
+        "cpu_mean_percent": 66.05883333333333,
+        "cpu_peak_percent": 850.06,
+        "memory_mean_mib": 130.49166666666667,
+        "memory_peak_mib": 211.8
+      },
+      "web": {
+        "cpu_mean_percent": 1.1373333333333333,
+        "cpu_peak_percent": 2.86,
+        "memory_mean_mib": 21.318833333333334,
+        "memory_peak_mib": 22.85
+      },
+      "worker": {
+        "cpu_mean_percent": 0.001,
+        "cpu_peak_percent": 0.04,
+        "memory_mean_mib": 23.91,
+        "memory_peak_mib": 23.91
+      }
+    },
+    "failed_polls": 0
+  },
+  "run_exit_code": 0
+}

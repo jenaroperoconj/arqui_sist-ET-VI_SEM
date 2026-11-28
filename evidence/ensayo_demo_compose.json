@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "host": "http://127.0.0.1:8000/",
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "model_version": "svd-387e1a7de550",
+  "home_items": 10,
+  "profiles_ranked_differently": true,
+  "detail_items": 5,
+  "detail_excluded_product": "p007",
+  "click_http_status": 202,
+  "event_id": "ff0c6e09-267f-4ae5-bf61-08d3e7fa6ccc",
+  "new_user_items": 10,
+  "new_user_source": "Más vendidos",
+  "mysql_rows_for_click": 1,
+  "verified_utc": "2026-11-28T21:52:03.2069671Z"
+}

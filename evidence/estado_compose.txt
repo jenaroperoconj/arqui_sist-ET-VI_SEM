@@ -1,0 +1,21 @@
+2026-11-28T21:39:55.023282+00:00
+SERVICE        STATE     HEALTH
+api            running   healthy
+certificates   exited
+model          running   healthy
+mysql          running   healthy
+rabbitmq       running   healthy
+web            running   healthy
+worker         running
+
+request_id=20606eb8762840a08c4656215b4bbc37 method=GET path=/ready status=200 duration_us=2266
+request_id=9e2b1fcc213b492588998561feca6582 method=GET path=/ready status=200 duration_us=202
+request_id=150fdc842c2f4c319364468d436de496 method=GET path=/ready status=200 duration_us=148
+request_id=e2df2a83a4f942f2a21390ed1958cafd method=GET path=/openapi.json status=200 duration_us=205
+request_id=824f9ec651954c019726acd07b264e6d method=GET path=/api/session status=200 duration_us=231
+request_id=7c697ed6c8794f06b82df8b03e85a10c method=GET path=/api/session status=200 duration_us=158
+request_id=6918f3b24900451daaf0bf50804a61c0 method=GET path=/recommendations/u001 status=200 duration_us=23900
+request_id=edb03076a3e4404e8b416ffa5b85e678 method=GET path=/recommendations/u001 status=200 duration_us=1321
+request_id=0f50a91475554948b7d9f8a78e459d29 method=GET path=/recommendations/new-user status=200 duration_us=971
+request_id=0686e1a1b04140e98ca1276f8fadcb7e method=POST path=/track-interaction status=202 duration_us=92863
+request_id=a5c448d2854543d48d2bef593e3018a8 method=POST path=/track-interaction status=202 duration_us=26440
