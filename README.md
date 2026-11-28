@@ -80,3 +80,11 @@ python scripts/validar_entrega.py
 ```
 
 El comando verifica HTTPS y el recorrido de un clic por RabbitMQ hasta MySQL. Genera `evidence/verificacion_http_compose.json` y `evidence/estado_compose.txt`. Después ejecuta Locust durante un minuto de calentamiento y diez minutos de medición. El directorio `evidence/locust-compose/` guarda los percentiles, el throughput, los errores y el consumo de CPU y memoria. Para repetir únicamente la integración, usar `--solo-integracion`.
+
+### Resultados de Docker Compose
+
+La [verificación con Compose](evidence/verificacion_http_compose.json) aprobó nueve comprobaciones, con HTTPS para la API y HTTP para el modelo. Dos envíos del mismo clic recibieron HTTP 202 y el consumidor dejó una sola fila en MySQL. El [estado de Compose](evidence/estado_compose.txt) registra los servicios y las respuestas de la API.
+
+Locust 2.31.8 midió 11.889 rankings por HTTP en 599,9 s con Docker Engine 28.5.2 y Compose 2.40.3 en Ubuntu 24.04 sobre WSL2. El p95 fue de 14,62 ms, con 0 errores (0,00 %) y un caudal de 19,817 rankings/s. El caudal quedó por debajo de 20 solicitudes/s. Los umbrales de latencia y error se cumplieron en ambos contextos. Las cifras por ruta y servicio están en el [resumen de Locust](evidence/locust-compose/resumen.json) y el [CSV de recursos](evidence/locust-compose/recursos.csv). El caudal usa el total de rankings al cierre y la duración monotónica. Los CSV de Locust guardan cortes periódicos y su agregado incluye las sesiones.
+
+El [ensayo de la demo en Edge](evidence/ensayo_demo_compose.json) verificó los dos rankings personalizados, el Top 5 de la ficha, el clic persistido en MySQL y el respaldo por popularidad para un cliente nuevo.
