@@ -1,0 +1,107 @@
+{
+  "tool": "Locust 2.31.8",
+  "host": "http://127.0.0.1:8000",
+  "model_version": "svd-387e1a7de550",
+  "target_rps": 20,
+  "observed_rps": 20.002066880244296,
+  "observed_minus_target_rps": 0.002066880244296243,
+  "planned_seconds": 600,
+  "warmup_seconds": 60,
+  "measurement": {
+    "started_utc": "2026-11-28T23:08:12.459589+00:00",
+    "finished_utc": "2026-11-28T23:18:12.393351+00:00",
+    "elapsed_s": 599.9379999999999,
+    "percentile_method": "nearest rank, individual Locust HTTP responses",
+    "overall": {
+      "requests": 12000,
+      "errors": 0,
+      "error_percent": 0.0,
+      "throughput_rps": 20.002066880244296,
+      "latency_ms": {
+        "p50": 34.49000000000524,
+        "p95": 47.247700000070836,
+        "p99": 51.32150000008551
+      }
+    },
+    "by_context": {
+      "ranking/home": {
+        "requests": 6000,
+        "errors": 0,
+        "error_percent": 0.0,
+        "throughput_rps": 10.001033440122148,
+        "latency_ms": {
+          "p50": 34.44790000003195,
+          "p95": 47.47580000002927,
+          "p99": 51.32150000008551
+        }
+      },
+      "ranking/product": {
+        "requests": 6000,
+        "errors": 0,
+        "error_percent": 0.0,
+        "throughput_rps": 10.001033440122148,
+        "latency_ms": {
+          "p50": 34.531099999867365,
+          "p95": 47.10130000012214,
+          "p99": 51.2988000000405
+        }
+      }
+    }
+  },
+  "locust_exit_code": 0,
+  "latency_and_error_thresholds_met": true,
+  "resources": {
+    "sample_count": 59,
+    "first_utc": "2026-11-28T23:08:22.072463+00:00",
+    "last_utc": "2026-11-28T23:18:02.619514+00:00",
+    "sampling_span_seconds": 580.547051,
+    "interval_target_s": 10,
+    "cpu_basis": "Docker stats: 100% = one logical CPU",
+    "all_containers": {
+      "cpu_mean_percent": 30.99728813559322,
+      "cpu_peak_percent": 244.26999999999998,
+      "memory_mean_mib": 661.2808474576271,
+      "memory_peak_mib": 728.3399999999999
+    },
+    "by_service": {
+      "api": {
+        "cpu_mean_percent": 6.739322033898305,
+        "cpu_peak_percent": 24.54,
+        "memory_mean_mib": 47.09288135593221,
+        "memory_peak_mib": 56.02
+      },
+      "model": {
+        "cpu_mean_percent": 4.234067796610169,
+        "cpu_peak_percent": 22.37,
+        "memory_mean_mib": 16.208305084745763,
+        "memory_peak_mib": 28.14
+      },
+      "mysql": {
+        "cpu_mean_percent": 0.9906779661016949,
+        "cpu_peak_percent": 1.15,
+        "memory_mean_mib": 437.69830508474575,
+        "memory_peak_mib": 438.7
+      },
+      "rabbitmq": {
+        "cpu_mean_percent": 17.38491525423729,
+        "cpu_peak_percent": 231.48,
+        "memory_mean_mib": 115.02881355932203,
+        "memory_peak_mib": 183.5
+      },
+      "web": {
+        "cpu_mean_percent": 1.6267796610169492,
+        "cpu_peak_percent": 2.38,
+        "memory_mean_mib": 21.332033898305085,
+        "memory_peak_mib": 22.41
+      },
+      "worker": {
+        "cpu_mean_percent": 0.02152542372881356,
+        "cpu_peak_percent": 0.09,
+        "memory_mean_mib": 23.92050847457627,
+        "memory_peak_mib": 24.09
+      }
+    },
+    "failed_polls": 0
+  },
+  "run_exit_code": 0
+}

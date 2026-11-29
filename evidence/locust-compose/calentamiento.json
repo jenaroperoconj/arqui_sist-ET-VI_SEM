@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-11-28T23:07:12.182569+00:00",
+  "finished_utc": "2026-11-28T23:08:12.023770+00:00",
+  "elapsed_s": 59.84400000000005,
+  "percentile_method": "nearest rank, individual Locust HTTP responses",
+  "overall": {
+    "requests": 300,
+    "errors": 0,
+    "error_percent": 0.0,
+    "throughput_rps": 5.01303388810908,
+    "latency_ms": {
+      "p50": 16.682900000205336,
+      "p95": 20.381099999895014,
+      "p99": 23.09390000004896
+    }
+  },
+  "by_context": {
+    "ranking/home": {
+      "requests": 150,
+      "errors": 0,
+      "error_percent": 0.0,
+      "throughput_rps": 2.50651694405454,
+      "latency_ms": {
+        "p50": 16.55809999988378,
+        "p95": 19.832799999903727,
+        "p99": 23.218999999926382
+      }
+    },
+    "ranking/product": {
+      "requests": 150,
+      "errors": 0,
+      "error_percent": 0.0,
+      "throughput_rps": 2.50651694405454,
+      "latency_ms": {
+        "p50": 16.853600000104052,
+        "p95": 20.975200000066252,
+        "p99": 23.09390000004896
+      }
+    }
+  }
+}

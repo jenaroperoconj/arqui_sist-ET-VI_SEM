@@ -80,3 +80,30 @@ python scripts/validar_entrega.py
 ```
 
 El comando verifica HTTPS y el recorrido de un clic por RabbitMQ hasta MySQL. Genera `evidence/verificacion_http_compose.json` y `evidence/estado_compose.txt`. Después ejecuta Locust durante un minuto de calentamiento y diez minutos de medición. El directorio `evidence/locust-compose/` guarda los percentiles, el throughput, los errores y el consumo de CPU y memoria. Para repetir únicamente la integración, usar `--solo-integracion`.
+
+## Resultados verificados en Docker Compose
+
+La integración con servicios reales aprobó las nueve comprobaciones,
+incluyendo HTTPS y el recorrido API → RabbitMQ → consumidor → MySQL.
+Al enviar dos veces el mismo evento, se confirmó una sola fila en MySQL.
+
+La prueba de carga con Locust utilizó 60 segundos de calentamiento
+y aproximadamente 600 segundos de medición con veinte usuarios virtuales.
+
+| Indicador | Resultado |
+|---|---:|
+| Solicitudes | 12.000 |
+| Throughput | 20,002 solicitudes/s |
+| Latencia p50 | 34,49 ms |
+| Latencia p95 | 47,25 ms |
+| Latencia p99 | 51,32 ms |
+| Errores | 0 % |
+
+La carga midió recomendaciones por HTTP. La integración se verificó
+por HTTPS. Los resultados corresponden al entorno local y a datos sintéticos.
+
+Evidencias:
+- [Integración](evidence/verificacion_http_compose.json)
+- [Estado de servicios](evidence/estado_compose.txt)
+- [Resultados de Locust](evidence/locust-compose/resumen.json)
+- [Consumo de recursos](evidence/locust-compose/recursos.csv)
