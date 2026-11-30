@@ -107,3 +107,4 @@ Evidencias:
 - [Estado de servicios](evidence/estado_compose.txt)
 - [Resultados de Locust](evidence/locust-compose/resumen.json)
 - [Consumo de recursos](evidence/locust-compose/recursos.csv)
+- [Ensayo de la demo en Edge](evidence/ensayo_demo_compose.json)
