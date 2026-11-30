@@ -63,7 +63,7 @@ La entrega en AVA incluye los dos PDF y el enlace al repositorio. La demostraci�
 | Material | Archivo |
 |---|---|
 | Informe técnico, 10 páginas | [PDF](docs/EP3_Equipo_Aguilera_Marin_Castillo.pdf) · [Word editable](docs/Informe_tecnico_EP3_ShopFast.docx) |
-| Presentación y guion para la defensa, 6 diapositivas | [PDF](docs/EP3_Presentacion_Equipo_Aguilera_Marin_Castillo.pdf) · [PowerPoint con notas](docs/EP3_Presentacion_Equipo_Aguilera_Marin_Castillo.pptx) |
+| Presentación y guion para la defensa, 6 diapositivas | [PowerPoint con notas](docs/EP3_Presentacion_Equipo_Aguilera_Marin_Castillo.pptx) |
 
 Las [36 pruebas automatizadas](evidence/pruebas-locales.txt) pasaron. La [verificación HTTP con SQLite](evidence/verificacion_http_local.json) pasó nueve comprobaciones. En la prueba de duplicados, la API respondió 202 a ambos envíos del mismo clic y el consumidor guardó una sola fila. La cola terminó vacía. Las capturas de Chrome muestran la [portada personalizada](evidence/capturas/01-personalizado-http.png), la [ficha con el clic aceptado](evidence/capturas/02-ficha-clic-http.png) y el [ranking por popularidad de un cliente nuevo](evidence/capturas/03-popularidad-http.png).
 
