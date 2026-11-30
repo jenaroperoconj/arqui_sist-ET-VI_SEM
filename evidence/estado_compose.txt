@@ -1,4 +1,4 @@
-2026-11-28T23:06:58.549424+00:00
+2026-11-30T02:30:26.444700+00:00
 SERVICE        STATE     <no value>
 api            running   healthy
 certificates   exited    
@@ -8,18 +8,18 @@ rabbitmq       running   healthy
 web            running   healthy
 worker         running
 
-request_id=890c9bf05b2246dcb981c0bb26104b53 method=GET path=/ready status=200 duration_us=2845
-request_id=4c854c00c6f84ccda117b07258a3412b method=GET path=/ready status=200 duration_us=260
-request_id=65d99d57e70742d997cdb3f424f37f2a method=GET path=/ready status=200 duration_us=157
-request_id=ee023ba4b13e4e9ea180040122fb5f56 method=GET path=/ready status=200 duration_us=257
-request_id=afb3545ab72b425482a9725ae1183bc5 method=GET path=/openapi.json status=200 duration_us=474
-request_id=06ace6151b5e4a42b93a8532fec7673b method=GET path=/ready status=200 duration_us=170
-request_id=1cad5d179f6a4f65a174a7b19a0b498c method=GET path=/api/session status=200 duration_us=476
-request_id=9f4a1653aea945d1af17bbc4ac35f0e0 method=GET path=/api/session status=200 duration_us=400
-request_id=35d4ff6496024ab3a8a24256506927ac method=GET path=/recommendations/u001 status=200 duration_us=36524
-request_id=c1ce261e627348d2956d096aad2817d1 method=GET path=/recommendations/u001 status=200 duration_us=2064
-request_id=4802178bc72e4ba4a10fe0a99b54080f method=GET path=/ready status=200 duration_us=158
-request_id=447b33db662e4b9e913a251b3f93163e method=GET path=/recommendations/new-user status=200 duration_us=2324
-request_id=6c9defdc517f4eb182a3cf06a8045d57 method=GET path=/ready status=200 duration_us=176
-request_id=9f8ff8809aa844eba173339b1937716f method=POST path=/track-interaction status=202 duration_us=124577
-request_id=4471be7a346b473f924355847594f11e method=POST path=/track-interaction status=202 duration_us=36478
+request_id=a03ef50304ae47438d6cc699f73ab4ac method=GET path=/ready status=200 duration_us=3683
+request_id=1231d7d2409a4060b6996146bc0bc069 method=GET path=/ready status=200 duration_us=527
+request_id=b5f54b87c80340abb36c7a783902c50f method=GET path=/ready status=200 duration_us=708
+request_id=0e2baa8ec1814525bf45cf30cf994101 method=GET path=/ready status=200 duration_us=340
+request_id=3aa7d0aeb7684eb4b694ed1a768f3ab5 method=GET path=/openapi.json status=200 duration_us=780
+request_id=c61f8f882a7f4b8689e4ab22d4f08c54 method=GET path=/api/session status=200 duration_us=786
+request_id=59018214575f41e4b5843accd7ae2ca6 method=GET path=/api/session status=200 duration_us=267
+request_id=6a109d0878c44971a9b4ab59a8fd6943 method=GET path=/ready status=200 duration_us=262
+request_id=af96437e84164e518c2e0f27b3cc0714 method=GET path=/recommendations/u001 status=200 duration_us=94080
+request_id=4ba0370010e54b5fa96f1ea57f4ccf1f method=GET path=/recommendations/u001 status=200 duration_us=4239
+request_id=4903b28a9ce84f5493788eb554866757 method=GET path=/recommendations/new-user status=200 duration_us=4093
+request_id=c5c1c865427f4607ab216b98b03317e9 method=POST path=/track-interaction status=202 duration_us=372910
+request_id=33bc56e2266b46b7ae84322ebe888b2f method=GET path=/ready status=200 duration_us=924
+request_id=f086e2f6aedf488c8d1a047e63e9ac9b method=GET path=/ready status=200 duration_us=532
+request_id=4318e49d349a4e27b7d4d0bc5752c128 method=POST path=/track-interaction status=202 duration_us=104007

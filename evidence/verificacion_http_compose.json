@@ -1,5 +1,5 @@
 {
-  "started_utc": "2026-11-28T23:06:39.056473+00:00",
+  "started_utc": "2026-11-30T02:30:05.660211+00:00",
   "api": "https://localhost:8443",
   "model": "http://127.0.0.1:8080",
   "transport": "HTTPS local",
@@ -48,7 +48,7 @@
     {
       "check": "Dos envíos del mismo clic reciben HTTP 202",
       "status": "passed",
-      "event_id": "d9830246-7214-4a1c-ad8a-8c4e180091e4",
+      "event_id": "95dd1f9e-d175-48f1-a107-259d54e41440",
       "accepted_count": 2
     },
     {
@@ -56,9 +56,9 @@
       "status": "passed",
       "sink": "mysql",
       "persisted_rows": 1,
-      "matched_event_id": "d9830246-7214-4a1c-ad8a-8c4e180091e4"
+      "matched_event_id": "95dd1f9e-d175-48f1-a107-259d54e41440"
     }
   ],
   "status": "passed",
-  "finished_utc": "2026-11-28T23:06:58.284010+00:00"
+  "finished_utc": "2026-11-30T02:30:25.860500+00:00"
 }
